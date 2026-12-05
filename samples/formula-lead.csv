@@ -1,0 +1,7 @@
+Name,Note
+Ana Test,=1+2
+Ben Sample,=SUM(A1:A2)
+Cy Example,@x
+Dee Demo,-1+2
+Ed Test,-2E3
+Fay Sample,+A1

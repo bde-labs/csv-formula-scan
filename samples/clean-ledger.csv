@@ -1,0 +1,6 @@
+Date,Payee,Amount,Memo
+2026-11-02,Corner Bakery Test,-12.50,refund
+2026-11-03,Sample Hardware,+3,adjustment
+2026-11-04,Example Office Supply,.5,rounding
+2026-11-05,Demo Utilities,-120,
+2026-11-06,Test Transfer,250.00,"monthly, savings"
