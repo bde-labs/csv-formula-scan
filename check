@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m csv_formula_scan samples/clean-ledger.csv
+set +e
+python3 -B -m csv_formula_scan samples/formula-lead.csv
+rc=$?
+set -e
+if [ "$rc" -ne 1 ]; then
+  printf 'Expected formula-lead.csv exit 1, got %s\n' "$rc" >&2
+  exit 1
+fi
+sample_dir=$(mktemp -d)
+trap 'rm -rf "$sample_dir"' EXIT
+python3 -c 'import pathlib, sys; pathlib.Path(sys.argv[1]).write_bytes(bytes.fromhex(pathlib.Path(sys.argv[2]).read_text()))' "$sample_dir/latin1.csv" samples/latin1.hex
+set +e
+python3 -B -m csv_formula_scan "$sample_dir/latin1.csv"
+rc=$?
+set -e
+if [ "$rc" -ne 2 ]; then
+  printf 'Expected latin1.csv exit 2, got %s\n' "$rc" >&2
+  exit 1
+fi
